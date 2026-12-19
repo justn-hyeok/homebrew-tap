@@ -16,6 +16,10 @@ To remove the package, run `brew uninstall ghplus`. Local profiles and GitHub CL
 
 ## Updating the formula
 
-Pin the new source archive and SHA-256, then verify the version Homebrew infers from the tag. Verify both entry points with `brew test justn-hyeok/tap/ghplus`.
+[Sync ghplus](https://github.com/justn-hyeok/homebrew-tap/actions/workflows/ghplus.yml) checks GitHub's latest stable release at minutes 17 and 47 each hour. GitHub may delay scheduled runs. Use **Run workflow** on main for an immediate check.
+
+The job checks the tagged source version, computes the archive SHA-256 and commits only the formula when the version increases. It uses this repository's built-in GitHub token. Pushes that change the automation run a preview only.
+
+To preview locally, run `python3 .github/update.py` in a clean checkout and inspect `git diff -- Formula/ghplus.rb`. After upgrading, verify both entry points with `brew test justn-hyeok/tap/ghplus`.
 
 [MIT license](LICENSE)

@@ -1,0 +1,33 @@
+name: Sync ghplus
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/update.py, .github/workflows/ghplus.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'justn-hyeok/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 .github/update.py
+      - run: ruby -c Formula/ghplus.rb && git diff --check
+      - name: Commit a newer formula
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- Formula/ghplus.rb; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update ghplus to the latest stable release' -- Formula/ghplus.rb
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
