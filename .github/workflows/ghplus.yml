@@ -20,6 +20,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 .github/update.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: ruby -c Formula/ghplus.rb && git diff --check
       - name: Commit a newer formula
         if: github.event_name != 'push'

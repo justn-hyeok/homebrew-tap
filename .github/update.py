@@ -2,10 +2,11 @@
 import hashlib
 import io
 import json
+import os
 import re
 import tarfile
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 repo = "justn-hyeok/ghplus"
 base = f"https://github.com/{repo}/archive/refs/tags/"
@@ -24,7 +25,10 @@ def version(tag):
     return tuple(map(int, tag[1:].split(".")))
 
 
-with urlopen(f"https://api.github.com/repos/{repo}/releases/latest", timeout=30) as response:
+request = Request(f"https://api.github.com/repos/{repo}/releases/latest")
+if token := os.environ.get("GH_TOKEN"):
+    request.add_unredirected_header("Authorization", f"Bearer {token}")
+with urlopen(request, timeout=30) as response:
     release = json.load(response)
 tag = release["tag_name"]
 if release["draft"] or release["prerelease"]:
