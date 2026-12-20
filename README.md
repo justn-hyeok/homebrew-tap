@@ -1,5 +1,17 @@
 # Homebrew tap
 
+## sshift for Apple silicon Macs
+
+    brew install justn-hyeok/tap/sshift
+    sshift --version
+
+The formula installs the prebuilt CLI and includes an optional [Herdr plugin](https://github.com/justn-hyeok/sshift#install-with-homebrew-on-apple-silicon). Run `brew update && brew upgrade sshift` to upgrade. Before `brew uninstall sshift`, remove the Herdr link if you created it.
+
+[Sync sshift](https://github.com/justn-hyeok/homebrew-tap/actions/workflows/sshift.yml) checks twice an hour for a newer stable release. It verifies the Apple silicon archive against its published SHA-256 before changing the formula. Run `brew test justn-hyeok/tap/sshift` to check the installation.
+
+## ghplus
+
+
 Install [ghplus](https://github.com/justn-hyeok/ghplus) for macOS or Linux.
 
     brew install justn-hyeok/tap/ghplus
