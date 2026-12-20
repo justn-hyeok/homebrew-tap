@@ -1,8 +1,8 @@
 class Ghplus < Formula
   desc "Select a GitHub CLI account per checkout and inspect pull requests and CI"
   homepage "https://github.com/justn-hyeok/ghplus"
-  url "https://github.com/justn-hyeok/ghplus/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "65a0babc6236cd45a17c2af1d93cc809ba117995fd7da994b5e3f326c9e7ff3d"
+  url "https://github.com/justn-hyeok/ghplus/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "e5839ef5be647d96be7e9f56d9c251096bce3ec268cb8cfc53b6f852c73e7b17"
   license "MIT"
 
   depends_on "go" => :build
