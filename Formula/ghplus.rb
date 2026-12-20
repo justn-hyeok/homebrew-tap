@@ -10,7 +10,9 @@ class Ghplus < Formula
   uses_from_macos "git"
 
   def install
-    system "go", "build", *std_go_args, "."
+    target = "."
+    target = "./cmd/ghplus" if (buildpath/"cmd/ghplus/main.go").exist?
+    system "go", "build", *std_go_args, target
     bin.install_symlink "ghplus" => "ghp"
   end
 
