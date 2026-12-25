@@ -1,8 +1,8 @@
 class Sshift < Formula
   desc "Preview terminal input locally over SSH"
   homepage "https://github.com/justn-hyeok/sshift"
-  url "https://github.com/justn-hyeok/sshift/releases/download/v0.2.5/sshift-0.2.5-macos-arm64.tar.gz"
-  sha256 "fb6cd972c3a3e2ae34e329269fddfbee3734b6fc92b06aecd160bd7f6413ff9f"
+  url "https://github.com/justn-hyeok/sshift/releases/download/v0.2.6/sshift-0.2.6-macos-arm64.tar.gz"
+  sha256 "1fd64043fde27a3c3ae04e465c688816820ed8b836aedcf91b430b6c114d4d06"
   license "MIT"
 
   depends_on arch: :arm64
